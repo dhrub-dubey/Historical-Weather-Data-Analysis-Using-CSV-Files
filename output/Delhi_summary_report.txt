@@ -1,0 +1,181 @@
+HISTORICAL WEATHER DATA ANALYSIS - SUMMARY REPORT
+City   : Delhi
+Period : 2015-01-01 to 2024-12-31
+Created: 2026-12-11 21:24
+============================================================
+
+Data cleaning
+-------------
+Rows read from file                     : 14612
+Rows removed (bad date / empty city)    : 0
+Non-numeric values found                : 0
+Blank values in file                    : 0
+Out-of-range values set to missing      : 0
+Rows with min temp > max temp           : 0
+Duplicate rows removed                  : 0
+Values filled by interpolation          : 0
+Mean temp rebuilt from max/min          : 0
+Missing values still left               : 0
+Rows after cleaning                     : 14612
+
+Mean temperature statistics
+---------------------------
+  count           : 3653
+  mean            : 24.53 C
+  median          : 26.70 C
+  std deviation   : 6.98 C
+  min             : 6.70 C
+  10th percentile : 14.00 C
+  90th percentile : 32.60 C
+  max             : 39.20 C
+  range           : 32.50 C
+
+Daily rainfall statistics
+-------------------------
+  count           : 3653
+  mean            : 2.09 mm
+  median          : 0.00 mm
+  std deviation   : 6.77 mm
+  min             : 0.00 mm
+  10th percentile : 0.00 mm
+  90th percentile : 6.00 mm
+  max             : 122.70 mm
+  range           : 122.70 mm
+
+Yearly summary
+--------------
+ city  year  days  avg_temp  avg_max_temp  highest_temp  lowest_temp  total_rain_mm  rainy_days
+Delhi  2015   365     24.38         30.16          44.1          4.7          814.9          61
+Delhi  2016   366     25.18         31.12          43.1          4.7          794.4          61
+Delhi  2017   365     24.82         30.76          44.1          4.0          584.1          50
+Delhi  2018   365     24.52         30.54          43.0          4.6          706.3          70
+Delhi  2019   365     24.30         29.93          44.1          1.9          625.3          68
+Delhi  2020   366     24.01         29.81          44.2          2.9          585.3          52
+Delhi  2021   365     24.47         30.29          43.3          3.5          816.2          60
+Delhi  2022   365     24.78         30.77          45.4          4.6          731.4          53
+Delhi  2023   365     24.10         30.19          43.6          3.2          860.5          75
+Delhi  2024   366     24.78         30.65          46.0          3.8         1101.0          68
+
+Average monthly climate
+-----------------------
+month  avg_temp  avg_max  avg_min  avg_rain_mm
+  Jan     12.93    19.15     7.92        32.73
+  Feb     16.95    23.70    11.09        21.95
+  Mar     22.23    29.24    15.87        33.18
+  Apr     28.92    36.22    21.61        10.64
+  May     32.02    38.91    25.29        34.54
+  Jun     32.94    38.36    27.67        62.92
+  Jul     29.82    33.65    26.64       247.01
+  Aug     28.90    32.51    26.09       166.98
+  Sep     28.31    32.58    24.66       119.74
+  Oct     25.67    31.98    19.91        18.57
+  Nov     20.49    27.04    14.72         6.28
+  Dec     14.97    21.53     9.46         7.40
+
+Temperature trend
+-----------------
+Slope: -0.0279 C/year (-0.28 C/decade)
+R-squared: 0.055
+
+Heatwaves (>= 40.0 C, >= 3 days)
+--------------------------------
+ city start_date   end_date  days  peak_temp
+Delhi 2015-05-05 2015-05-10     6       42.8
+Delhi 2015-05-18 2015-05-31    14       44.1
+Delhi 2015-06-07 2015-06-13     7       42.7
+Delhi 2016-04-30 2016-05-02     3       42.5
+Delhi 2016-05-13 2016-05-23    11       43.1
+Delhi 2016-06-01 2016-06-06     6       42.4
+Delhi 2016-06-08 2016-06-10     3       41.6
+Delhi 2017-04-17 2017-04-22     6       41.6
+Delhi 2017-05-06 2017-05-09     4       42.1
+Delhi 2017-05-12 2017-05-16     5       42.6
+Delhi 2017-05-25 2017-05-27     3       42.7
+Delhi 2017-06-03 2017-06-06     4       44.1
+Delhi 2018-05-20 2018-06-01    13       43.0
+Delhi 2018-06-12 2018-06-14     3       41.9
+Delhi 2018-06-20 2018-06-25     6       41.7
+Delhi 2019-04-26 2019-05-01     6       41.6
+Delhi 2019-05-06 2019-05-10     5       41.6
+Delhi 2019-05-27 2019-06-11    16       44.1
+Delhi 2019-06-13 2019-06-15     3       42.4
+Delhi 2019-06-27 2019-07-02     6       42.9
+Delhi 2020-05-21 2020-05-27     7       44.2
+Delhi 2021-04-27 2021-04-29     3       41.5
+Delhi 2021-06-29 2021-07-02     4       43.3
+Delhi 2022-04-08 2022-04-11     4       41.6
+Delhi 2022-04-17 2022-04-20     4       41.8
+Delhi 2022-04-25 2022-05-02     8       43.6
+Delhi 2022-05-11 2022-05-16     6       45.4
+Delhi 2022-05-18 2022-05-22     5       45.2
+Delhi 2022-06-01 2022-06-13    13       43.4
+Delhi 2023-05-12 2023-05-15     4       41.7
+Delhi 2023-05-20 2023-05-23     4       43.6
+Delhi 2023-06-12 2023-06-14     3       41.9
+Delhi 2024-05-04 2024-05-07     4       41.4
+Delhi 2024-05-13 2024-06-19    38       46.0
+
+Heavy rain days (>= 64.5 mm)
+----------------------------
+ city       date  precipitation
+Delhi 2021-07-19          122.7
+Delhi 2024-07-31          116.0
+Delhi 2024-09-12          100.8
+Delhi 2021-05-19           98.7
+Delhi 2020-08-13           84.6
+Delhi 2016-07-16           75.4
+Delhi 2016-07-02           67.9
+
+Temperature anomalies (|z| >= 2.5)
+----------------------------------
+33 days flagged
+ city       date  temp_mean  month_mean  z_score           type
+Delhi 2015-04-04       20.9       28.92    -2.77 Unusually cold
+Delhi 2015-06-25       26.1       32.94    -2.58 Unusually cold
+Delhi 2015-08-08       25.7       28.90    -2.65 Unusually cold
+Delhi 2015-10-28       20.5       25.67    -2.53 Unusually cold
+Delhi 2016-01-06       18.3       12.93     2.56 Unusually warm
+Delhi 2016-01-30       19.4       12.93     3.09 Unusually warm
+Delhi 2017-01-25       18.4       12.93     2.61 Unusually warm
+Delhi 2017-09-23       24.3       28.31    -2.54 Unusually cold
+Delhi 2019-07-01       36.0       29.82     3.08 Unusually warm
+Delhi 2019-07-02       35.7       29.82     2.93 Unusually warm
+Delhi 2019-12-25        8.7       14.97    -2.50 Unusually cold
+Delhi 2019-12-26        8.4       14.97    -2.62 Unusually cold
+Delhi 2019-12-27        7.3       14.97    -3.06 Unusually cold
+Delhi 2019-12-28        6.7       14.97    -3.30 Unusually cold
+Delhi 2019-12-29        7.3       14.97    -3.06 Unusually cold
+Delhi 2019-12-30        6.9       14.97    -3.22 Unusually cold
+Delhi 2019-12-31        7.6       14.97    -2.94 Unusually cold
+Delhi 2020-07-02       35.1       29.82     2.63 Unusually warm
+Delhi 2020-07-03       35.0       29.82     2.58 Unusually warm
+Delhi 2021-02-27       24.1       16.95     2.62 Unusually warm
+  ... 13 more rows (see CSV file)
+
+Correlation matrix
+------------------
+                temp_max  temp_min  temp_mean  precipitation  humidity  wind_speed_max
+temp_max           1.000     0.891      0.973         -0.016    -0.572           0.360
+temp_min           0.891     1.000      0.968          0.184    -0.209           0.332
+temp_mean          0.973     0.968      1.000          0.080    -0.414           0.346
+precipitation     -0.016     0.184      0.080          1.000     0.344           0.047
+humidity          -0.572    -0.209     -0.414          0.344     1.000          -0.370
+wind_speed_max     0.360     0.332      0.346          0.047    -0.370           1.000
+
+City comparison
+---------------
+   city  avg_temp  avg_max_temp  highest_temp  lowest_temp  avg_annual_rain_mm  rainy_days_per_year  days_above_40C_per_year  avg_humidity
+Chennai     28.01         31.72          42.0         16.7             1311.15                 96.2                      1.3         75.04
+  Delhi     24.53         30.42          46.0          1.9              761.94                 61.8                     27.4         62.33
+Kolkata     26.05         30.80          43.9          8.7             1882.00                134.5                      2.9         77.56
+ Mumbai     26.71         30.53          41.3         12.9             2265.99                114.8                      0.1         74.34
+
+Interpretation
+--------------
+Average daily mean temperature in Delhi was 24.5 C; daily means ranged from 6.7 C to 39.2 C.
+Yearly average temperature shows a cooling trend of 0.28 C per decade (R^2 = 0.06).
+R^2 is low, so year-to-year variation is larger than the trend; a longer record is needed before calling it a firm trend.
+May has the highest average maximum temperature and Jul is the wettest month (247 mm in a typical year).
+34 heatwave spell(s) found; the longest lasted 38 days from 2024-05-13 (peak 46.0 C).
+Longest dry spell: 92 days (2016-10-06 to 2017-01-05).
+Maximum temperature and humidity have moderate negative correlation (r = -0.57).

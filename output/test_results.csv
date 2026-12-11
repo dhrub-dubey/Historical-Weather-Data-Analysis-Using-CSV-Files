@@ -1,0 +1,21 @@
+test_case,status,actual_output
+TC-01,Pass,"14612 rows, 8 columns, cities = Chennai, Delhi, Kolkata, Mumbai"
+TC-02,Pass,FileNotFoundError: Data file not found: data/no_such_file.csv
+TC-03,Pass,DataFormatError: Missing required column(s): humidity
+TC-04,Pass,0-byte file -> The file 'hwda_empty.csv' is empty. | header only -> The file 'hwda_header_only.csv' has a header but no rows.
+TC-05,Pass,"rows_read=14, invalid_date_or_city_removed=2, non_numeric_values=1, missing_values_in_file=2, out_of_range_values=2, min_greater_than_max=1, duplicates_removed=1, values_interpolated=5, temp_mean_rebuilt=0, missing_values_left=2, rows_after_cleaning=11"
+TC-06,Pass,"temp_max(04-04)=38.0, humidity(04-06)=51.0, temp_mean(04-03)=31.5, city(04-03)='Testcity'"
+TC-07,Pass,"'2020-02-30' is not a valid date. Use YYYY-MM-DD, e.g. 2020-05-31. | '31-12-2020' is not a valid date. Use YYYY-MM-DD, e.g. 2020-05-31. | 'abc' is not a valid date. Use YYYY-MM-DD, e.g. 2020-05-31. | '2020-02-29' accepted as 2020-02-29"
+TC-08,Pass,Start date must not be after end date. | Dates are outside the data period (2015-01-01 to 2024-12-31).
+TC-09,Pass,Kolkata 2020 rows = 366; single-day period rows = 1
+TC-10,Pass,"count=5, mean=30.0, median=30.0, std=15.8114, min=10.0, max=50.0"
+TC-11,Pass,"all-NaN -> ValueError: No valid values to describe. | single value -> mean=25.0, std=0.0"
+TC-12,Pass,"yearly total = 2083.4 mm, sum of daily = 2083.4 mm, sum of 12 monthly totals = 2083.40 mm, days = 366"
+TC-13,Pass,"window 3 -> [nan, nan, 2.0, 3.0, 4.0] | window 1 -> [1.0, 2.0, 3.0]"
+TC-14,Pass,w=0: Window must be a positive whole number. | w=10: Window (10) is larger than the number of values (5). | w=2.5: Window must be a positive whole number.
+TC-15,Pass,"y=2x+1 -> slope=2.000000, intercept=1.000000, R2=1.000000 | Kolkata slope=0.011273 C/yr vs numpy.polyfit 0.011273 (diff 1.1e-15)"
+TC-16,Pass,"spells found = 1 (2024-05-02 to 2024-05-04, 3 days); with a missing date inside the run = 0 spells"
+TC-17,Pass,"threshold 0 -> Z-score threshold must be greater than 0. | threshold 2.5 -> 39 days flagged | z(row 100) program=-0.450329, by hand=-0.450329"
+TC-18,Pass,"r(precipitation, humidity) program=0.536289, numpy=0.536289; matrix diagonal=[1.0, 1.0, 1.0], symmetric=True"
+TC-19,Pass,4 cities; most rain = Mumbai; most days above 40 C = Delhi; lowest temperature = Delhi (1.9 C)
+TC-20,Pass,"valid run exit code=0, output files present=True | 'Paris' exit code=1 | bad date exit code=1 | Error: 'Paris' is not one of: Chennai, Delhi, Kolkata, Mumbai ; Error: '2024-13-01' is not a valid date. Use YYYY-MM-DD, e.g. 2020-05-31."

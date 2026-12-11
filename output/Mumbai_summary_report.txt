@@ -1,0 +1,161 @@
+HISTORICAL WEATHER DATA ANALYSIS - SUMMARY REPORT
+City   : Mumbai
+Period : 2015-01-01 to 2024-12-31
+Created: 2026-12-11 21:24
+============================================================
+
+Data cleaning
+-------------
+Rows read from file                     : 14612
+Rows removed (bad date / empty city)    : 0
+Non-numeric values found                : 0
+Blank values in file                    : 0
+Out-of-range values set to missing      : 0
+Rows with min temp > max temp           : 0
+Duplicate rows removed                  : 0
+Values filled by interpolation          : 0
+Mean temp rebuilt from max/min          : 0
+Missing values still left               : 0
+Rows after cleaning                     : 14612
+
+Mean temperature statistics
+---------------------------
+  count           : 3653
+  mean            : 26.71 C
+  median          : 26.80 C
+  std deviation   : 2.06 C
+  min             : 19.10 C
+  10th percentile : 23.90 C
+  90th percentile : 29.40 C
+  max             : 34.00 C
+  range           : 14.90 C
+
+Daily rainfall statistics
+-------------------------
+  count           : 3653
+  mean            : 6.20 mm
+  median          : 0.00 mm
+  std deviation   : 16.07 mm
+  min             : 0.00 mm
+  10th percentile : 0.00 mm
+  90th percentile : 19.00 mm
+  max             : 251.10 mm
+  range           : 251.10 mm
+
+Yearly summary
+--------------
+  city  year  days  avg_temp  avg_max_temp  highest_temp  lowest_temp  total_rain_mm  rainy_days
+Mumbai  2015   365     27.08         30.74          37.0         15.5         1324.2         108
+Mumbai  2016   366     26.67         30.37          37.0         15.9         2638.3         108
+Mumbai  2017   365     26.45         30.27          36.8         14.6         2453.5         122
+Mumbai  2018   365     26.69         30.48          35.8         15.4         1361.4         104
+Mumbai  2019   365     26.30         29.86          36.2         12.9         2604.6         123
+Mumbai  2020   366     26.64         30.26          36.7         15.2         2773.6         131
+Mumbai  2021   365     26.69         30.30          38.7         16.3         2280.9         125
+Mumbai  2022   365     26.39         30.27          38.4         14.1         2651.6         111
+Mumbai  2023   365     27.03         31.29          37.7         14.3         2048.1         104
+Mumbai  2024   366     27.12         31.43          41.3         16.5         2523.7         112
+
+Average monthly climate
+-----------------------
+month  avg_temp  avg_max  avg_min  avg_rain_mm
+  Jan     23.38    29.18    18.53         1.23
+  Feb     24.77    30.85    19.68         0.82
+  Mar     26.85    32.18    22.18         2.90
+  Apr     28.49    32.86    24.60         0.27
+  May     29.68    32.87    27.02        34.17
+  Jun     28.11    30.10    26.52       448.11
+  Jul     26.64    27.98    25.57       782.74
+  Aug     26.48    27.91    25.30       435.74
+  Sep     26.62    28.49    25.04       431.80
+  Oct     27.50    31.04    24.52       106.30
+  Nov     26.87    32.31    22.35         5.96
+  Dec     25.04    30.66    20.49        15.95
+
+Temperature trend
+-----------------
+Slope: +0.0177 C/year (+0.18 C/decade)
+R-squared: 0.034
+
+Heatwaves (>= 40.0 C, >= 3 days)
+--------------------------------
+  (no rows)
+
+Heavy rain days (>= 64.5 mm)
+----------------------------
+  city       date  precipitation
+Mumbai 2016-09-22          251.1
+Mumbai 2021-05-17          199.9
+Mumbai 2019-07-24          197.7
+Mumbai 2020-07-04          169.8
+Mumbai 2020-08-04          153.3
+Mumbai 2020-09-23          150.2
+Mumbai 2021-09-08          146.8
+Mumbai 2020-06-03          144.5
+Mumbai 2020-08-05          144.1
+Mumbai 2016-09-16          129.3
+Mumbai 2016-09-17          126.0
+Mumbai 2017-09-20          119.5
+Mumbai 2015-06-14          110.4
+Mumbai 2020-07-30          107.7
+Mumbai 2016-09-18          103.0
+Mumbai 2019-08-04          100.3
+Mumbai 2024-06-27           98.7
+Mumbai 2023-07-06           97.5
+Mumbai 2022-09-16           96.6
+Mumbai 2023-07-26           93.9
+  ... 33 more rows (see CSV file)
+
+Temperature anomalies (|z| >= 2.5)
+----------------------------------
+37 days flagged
+  city       date  temp_mean  month_mean  z_score           type
+Mumbai 2015-03-01       22.2       26.85    -2.70 Unusually cold
+Mumbai 2015-03-03       21.9       26.85    -2.88 Unusually cold
+Mumbai 2015-03-04       22.5       26.85    -2.53 Unusually cold
+Mumbai 2015-09-29       29.1       26.62     3.61 Unusually warm
+Mumbai 2015-09-30       30.0       26.62     4.92 Unusually warm
+Mumbai 2015-10-22       30.2       27.50     2.55 Unusually warm
+Mumbai 2016-10-02       24.7       27.50    -2.65 Unusually cold
+Mumbai 2017-09-11       28.5       26.62     2.74 Unusually warm
+Mumbai 2017-09-12       28.5       26.62     2.74 Unusually warm
+Mumbai 2018-08-21       25.0       26.48    -2.88 Unusually cold
+Mumbai 2018-09-29       28.7       26.62     3.03 Unusually warm
+Mumbai 2018-09-30       29.2       26.62     3.75 Unusually warm
+Mumbai 2019-02-08       19.5       24.77    -3.18 Unusually cold
+Mumbai 2019-02-09       20.3       24.77    -2.69 Unusually cold
+Mumbai 2020-01-17       19.4       23.38    -2.52 Unusually cold
+Mumbai 2021-05-17       26.8       29.68    -3.56 Unusually cold
+Mumbai 2021-05-18       27.4       29.68    -2.82 Unusually cold
+Mumbai 2021-05-19       27.5       29.68    -2.69 Unusually cold
+Mumbai 2021-07-01       28.3       26.64     2.57 Unusually warm
+Mumbai 2022-01-24       19.1       23.38    -2.72 Unusually cold
+  ... 17 more rows (see CSV file)
+
+Correlation matrix
+------------------
+                temp_max  temp_min  temp_mean  precipitation  humidity  wind_speed_max
+temp_max           1.000     0.107      0.621         -0.425    -0.604          -0.106
+temp_min           0.107     1.000      0.833          0.240     0.562           0.216
+temp_mean          0.621     0.833      1.000         -0.051     0.121           0.111
+precipitation     -0.425     0.240     -0.051          1.000     0.438           0.369
+humidity          -0.604     0.562      0.121          0.438     1.000           0.109
+wind_speed_max    -0.106     0.216      0.111          0.369     0.109           1.000
+
+City comparison
+---------------
+   city  avg_temp  avg_max_temp  highest_temp  lowest_temp  avg_annual_rain_mm  rainy_days_per_year  days_above_40C_per_year  avg_humidity
+Chennai     28.01         31.72          42.0         16.7             1311.15                 96.2                      1.3         75.04
+  Delhi     24.53         30.42          46.0          1.9              761.94                 61.8                     27.4         62.33
+Kolkata     26.05         30.80          43.9          8.7             1882.00                134.5                      2.9         77.56
+ Mumbai     26.71         30.53          41.3         12.9             2265.99                114.8                      0.1         74.34
+
+Interpretation
+--------------
+Average daily mean temperature in Mumbai was 26.7 C; daily means ranged from 19.1 C to 34.0 C.
+Yearly average temperature shows a warming trend of 0.18 C per decade (R^2 = 0.03).
+R^2 is low, so year-to-year variation is larger than the trend; a longer record is needed before calling it a firm trend.
+May has the highest average maximum temperature and Jul is the wettest month (783 mm in a typical year).
+No heatwave spell was found with the chosen threshold.
+Longest dry spell: 235 days (2018-10-18 to 2019-06-09).
+Maximum temperature and humidity have moderate negative correlation (r = -0.60).

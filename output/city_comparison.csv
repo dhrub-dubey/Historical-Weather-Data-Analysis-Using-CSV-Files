@@ -1,0 +1,5 @@
+city,avg_temp,avg_max_temp,highest_temp,lowest_temp,avg_annual_rain_mm,rainy_days_per_year,days_above_40C_per_year,avg_humidity
+Chennai,28.01,31.72,42.0,16.7,1311.15,96.2,1.3,75.04
+Delhi,24.53,30.42,46.0,1.9,761.94,61.8,27.4,62.33
+Kolkata,26.05,30.8,43.9,8.7,1882.0,134.5,2.9,77.56
+Mumbai,26.71,30.53,41.3,12.9,2265.99,114.8,0.1,74.34

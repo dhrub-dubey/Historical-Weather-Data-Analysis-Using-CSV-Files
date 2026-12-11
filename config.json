@@ -1,0 +1,25 @@
+{
+    "data_file": "data/weather_data.csv",
+    "output_folder": "output",
+
+    "required_columns": ["date", "city", "temp_max", "temp_min", "temp_mean",
+                         "precipitation", "humidity", "wind_speed_max"],
+
+    "valid_ranges": {
+        "temp_max":       [-30, 55],
+        "temp_min":       [-30, 50],
+        "temp_mean":      [-30, 50],
+        "precipitation":  [0, 500],
+        "humidity":       [0, 100],
+        "wind_speed_max": [0, 200]
+    },
+
+    "max_gap_to_fill_days": 7,
+    "moving_average_window": 30,
+    "heatwave_temp_threshold": 40.0,
+    "heatwave_min_days": 3,
+    "heavy_rain_threshold_mm": 64.5,
+    "rainy_day_threshold_mm": 2.5,
+    "dry_day_threshold_mm": 1.0,
+    "zscore_threshold": 2.5
+}

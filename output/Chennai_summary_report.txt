@@ -1,0 +1,157 @@
+HISTORICAL WEATHER DATA ANALYSIS - SUMMARY REPORT
+City   : Chennai
+Period : 2015-01-01 to 2024-12-31
+Created: 2026-12-11 21:24
+============================================================
+
+Data cleaning
+-------------
+Rows read from file                     : 14612
+Rows removed (bad date / empty city)    : 0
+Non-numeric values found                : 0
+Blank values in file                    : 0
+Out-of-range values set to missing      : 0
+Rows with min temp > max temp           : 0
+Duplicate rows removed                  : 0
+Values filled by interpolation          : 0
+Mean temp rebuilt from max/min          : 0
+Missing values still left               : 0
+Rows after cleaning                     : 14612
+
+Mean temperature statistics
+---------------------------
+  count           : 3653
+  mean            : 28.01 C
+  median          : 28.10 C
+  std deviation   : 2.27 C
+  min             : 21.90 C
+  10th percentile : 25.00 C
+  90th percentile : 30.90 C
+  max             : 34.80 C
+  range           : 12.90 C
+
+Daily rainfall statistics
+-------------------------
+  count           : 3653
+  mean            : 3.59 mm
+  median          : 0.30 mm
+  std deviation   : 10.60 mm
+  min             : 0.00 mm
+  10th percentile : 0.00 mm
+  90th percentile : 10.40 mm
+  max             : 255.80 mm
+  range           : 255.80 mm
+
+Yearly summary
+--------------
+   city  year  days  avg_temp  avg_max_temp  highest_temp  lowest_temp  total_rain_mm  rainy_days
+Chennai  2015   365     28.01         32.05          40.1         18.0         1238.0          85
+Chennai  2016   366     28.04         32.17          38.6         16.7         1014.4          67
+Chennai  2017   365     28.09         31.56          41.2         18.5         1335.1         103
+Chennai  2018   365     27.95         31.62          38.7         17.2          844.4          65
+Chennai  2019   365     28.15         31.72          40.3         18.5          932.1          86
+Chennai  2020   366     27.90         31.18          42.0         19.4         1343.2         102
+Chennai  2021   365     27.78         31.34          39.7         18.3         1727.2         122
+Chennai  2022   365     27.73         31.32          37.7         19.3         1441.4         110
+Chennai  2023   365     28.08         32.02          40.6         18.2         1625.2         111
+Chennai  2024   366     28.36         32.21          41.2         20.4         1610.5         111
+
+Average monthly climate
+-----------------------
+month  avg_temp  avg_max  avg_min  avg_rain_mm
+  Jan     24.90    28.02    21.89        27.62
+  Feb     25.65    29.60    22.02         4.93
+  Mar     27.62    31.80    24.06         9.47
+  Apr     29.65    33.74    26.52        11.73
+  May     30.80    35.08    27.78        80.55
+  Jun     30.69    35.23    27.70        68.93
+  Jul     29.68    33.90    26.73       111.50
+  Aug     29.17    33.28    26.20       133.62
+  Sep     28.65    32.39    25.92       142.79
+  Oct     27.69    30.92    24.92       188.84
+  Nov     26.11    28.62    23.88       355.68
+  Dec     25.39    27.97    23.03       175.49
+
+Temperature trend
+-----------------
+Slope: +0.0053 C/year (+0.05 C/decade)
+R-squared: 0.008
+
+Heatwaves (>= 40.0 C, >= 3 days)
+--------------------------------
+   city start_date   end_date  days  peak_temp
+Chennai 2024-05-27 2024-05-29     3       41.2
+
+Heavy rain days (>= 64.5 mm)
+----------------------------
+   city       date  precipitation
+Chennai 2023-12-04          255.8
+Chennai 2021-11-11          186.3
+Chennai 2024-11-30          158.4
+Chennai 2016-12-12          146.3
+Chennai 2016-05-17          136.4
+Chennai 2016-05-18          123.1
+Chennai 2015-11-16          115.7
+Chennai 2022-12-09          114.0
+Chennai 2020-11-25           97.3
+Chennai 2015-11-09           80.8
+Chennai 2022-11-01           80.2
+Chennai 2017-11-03           77.3
+Chennai 2018-11-21           76.7
+Chennai 2021-11-10           76.4
+Chennai 2024-10-14           69.2
+Chennai 2022-11-22           67.6
+
+Temperature anomalies (|z| >= 2.5)
+----------------------------------
+50 days flagged
+   city       date  temp_mean  month_mean  z_score           type
+Chennai 2015-04-15       25.8       29.65    -4.45 Unusually cold
+Chennai 2015-04-16       27.3       29.65    -2.72 Unusually cold
+Chennai 2015-05-14       27.2       30.80    -2.59 Unusually cold
+Chennai 2015-06-17       27.2       30.69    -2.63 Unusually cold
+Chennai 2015-06-18       26.8       30.69    -2.94 Unusually cold
+Chennai 2016-03-22       30.2       27.62     2.56 Unusually warm
+Chennai 2016-03-23       30.3       27.62     2.66 Unusually warm
+Chennai 2016-04-22       32.2       29.65     2.94 Unusually warm
+Chennai 2016-04-23       32.6       29.65     3.41 Unusually warm
+Chennai 2016-04-24       32.5       29.65     3.29 Unusually warm
+Chennai 2016-04-25       31.9       29.65     2.60 Unusually warm
+Chennai 2016-05-17       26.3       30.80    -3.24 Unusually cold
+Chennai 2016-05-18       26.5       30.80    -3.09 Unusually cold
+Chennai 2016-06-29       26.6       30.69    -3.09 Unusually cold
+Chennai 2016-12-12       23.1       25.39    -2.80 Unusually cold
+Chennai 2016-12-23       23.0       25.39    -2.92 Unusually cold
+Chennai 2016-12-24       22.5       25.39    -3.53 Unusually cold
+Chennai 2016-12-25       23.0       25.39    -2.92 Unusually cold
+Chennai 2016-12-26       23.3       25.39    -2.55 Unusually cold
+Chennai 2017-05-18       34.3       30.80     2.51 Unusually warm
+  ... 30 more rows (see CSV file)
+
+Correlation matrix
+------------------
+                temp_max  temp_min  temp_mean  precipitation  humidity  wind_speed_max
+temp_max           1.000     0.783      0.942         -0.250    -0.586           0.304
+temp_min           0.783     1.000      0.929         -0.058    -0.350           0.406
+temp_mean          0.942     0.929      1.000         -0.187    -0.503           0.366
+precipitation     -0.250    -0.058     -0.187          1.000     0.391           0.200
+humidity          -0.586    -0.350     -0.503          0.391     1.000          -0.284
+wind_speed_max     0.304     0.406      0.366          0.200    -0.284           1.000
+
+City comparison
+---------------
+   city  avg_temp  avg_max_temp  highest_temp  lowest_temp  avg_annual_rain_mm  rainy_days_per_year  days_above_40C_per_year  avg_humidity
+Chennai     28.01         31.72          42.0         16.7             1311.15                 96.2                      1.3         75.04
+  Delhi     24.53         30.42          46.0          1.9              761.94                 61.8                     27.4         62.33
+Kolkata     26.05         30.80          43.9          8.7             1882.00                134.5                      2.9         77.56
+ Mumbai     26.71         30.53          41.3         12.9             2265.99                114.8                      0.1         74.34
+
+Interpretation
+--------------
+Average daily mean temperature in Chennai was 28.0 C; daily means ranged from 21.9 C to 34.8 C.
+Yearly average temperature shows a warming trend of 0.05 C per decade (R^2 = 0.01).
+R^2 is low, so year-to-year variation is larger than the trend; a longer record is needed before calling it a firm trend.
+Jun has the highest average maximum temperature and Nov is the wettest month (356 mm in a typical year).
+1 heatwave spell(s) found; the longest lasted 3 days from 2024-05-27 (peak 41.2 C).
+Longest dry spell: 72 days (2016-01-25 to 2016-04-05).
+Maximum temperature and humidity have moderate negative correlation (r = -0.59).
