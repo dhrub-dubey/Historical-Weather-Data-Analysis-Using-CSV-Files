@@ -10,6 +10,7 @@ Entry point of the program. It can run in two ways:
         python main.py --auto --city Kolkata --start 2015-01-01 --end 2024-12-31
 
 Use  python main.py --help  to see all options.
+For the graphical window run  python gui.py  instead.
 """
 
 import argparse

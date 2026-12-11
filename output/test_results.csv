@@ -19,3 +19,5 @@ TC-17,Pass,"threshold 0 -> Z-score threshold must be greater than 0. | threshold
 TC-18,Pass,"r(precipitation, humidity) program=0.536289, numpy=0.536289; matrix diagonal=[1.0, 1.0, 1.0], symmetric=True"
 TC-19,Pass,4 cities; most rain = Mumbai; most days above 40 C = Delhi; lowest temperature = Delhi (1.9 C)
 TC-20,Pass,"valid run exit code=0, output files present=True | 'Paris' exit code=1 | bad date exit code=1 | Error: 'Paris' is not one of: Chennai, Delhi, Kolkata, Mumbai ; Error: '2024-13-01' is not a valid date. Use YYYY-MM-DD, e.g. 2020-05-31."
+TC-21,Pass,"cities in list = Chennai, Delhi, Kolkata, Mumbai | statistics ok=True, results start with 'Descriptive statistics  -  Mumbai, 2019-01-01 to 2023-12-31' | trend ok=True, chart shown = Mumbai_yearly_trend.png | errors = 0"
+TC-22,Pass,"returned False, False, False, False | Start date: '2021-02-29' is not a valid date. Use YYYY-MM-DD, e.g. 2020-05-31. ; Start date must not be after end date. ; Moving average window (days): Value must be at least 2. ; Data file not found: data/no_such_file.csv"

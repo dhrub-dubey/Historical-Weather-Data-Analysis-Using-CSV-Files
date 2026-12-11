@@ -2,11 +2,11 @@
 
 Mini-project for **IT Workshop (Sci Lab/MATLAB/Python/R), PCC CS(AIML)393**, Academic Session 2026–2027.
 
-A command-line Python program that reads ten years (2015–2024) of daily weather records for
+A Python program (text menu or Tkinter window) that reads ten years (2015–2024) of daily weather records for
 Kolkata, Delhi, Mumbai and Chennai from a CSV file, cleans the data, and then works out
 statistics, monthly/yearly summaries, temperature trends, heatwaves, heavy-rain days, dry
 spells, unusual (anomalous) days and correlations. Results are shown as tables on screen,
-saved as CSV files and drawn as PNG charts.
+saved as CSV files and drawn as PNG charts, which the window can also display.
 
 ---
 
@@ -18,6 +18,8 @@ saved as CSV files and drawn as PNG charts.
 | pandas | 2.3.3 |
 | numpy | 2.2.6 |
 | matplotlib | 3.10.9 |
+| pillow | 11.3.0 (shows charts inside the window) |
+| tkinter | comes with Python on Windows/macOS; on Linux: `sudo apt install python3-tk` |
 | OS | Windows 11 (also runs on Linux / macOS) |
 
 No internet connection is needed to run the program. The dataset is already in `data/`.
@@ -41,7 +43,8 @@ pip install -r requirements.txt
 
 ## 3. How to run
 
-**Entry file:** `main.py`
+**Entry files:** `main.py` (text menu and one-command report) and `gui.py` (Tkinter window).
+Both use the same analysis code, so they give the same results.
 
 ### a) Interactive menu
 
@@ -81,6 +84,24 @@ python main.py --auto --city Delhi --start 2020-01-01 --end 2022-12-31
 
 Other options: `--file path/to/other.csv` (use a different CSV with the same columns) and
 `--config other_config.json`.
+
+### c) Tkinter window (GUI)
+
+```
+python gui.py
+```
+
+The window loads `data/weather_data.csv` on start-up and shows the cleaning log.
+
+- **Top bar:** data-file path, *Browse...* and *Load* to open another CSV, *Open output folder*.
+- **Left panel:** city, start and end date (YYYY-MM-DD), variable for statistics, five parameter
+  boxes and ten analysis buttons (cleaning log, statistics, monthly/yearly summary, moving
+  average, trend, heatwaves/rain/dry spells, anomalies, correlation, city comparison, full report).
+- **Results tab:** the text output of the last button pressed.
+- **Charts tab:** every chart made in this session; pick one from the list to view it.
+
+Every field is checked when a button is pressed. A wrong value (for example `2021-02-29` or a
+window of `0`) opens an error dialog naming the field, and nothing is run.
 
 ## 4. Expected sample output
 
@@ -122,7 +143,7 @@ and creates these files in `output/`:
 python -m tests.test_cases
 ```
 
-Runs 20 test cases (TC-01 to TC-20, same IDs as in the test plan) with valid, invalid and
+Runs 22 test cases (TC-01 to TC-22, same IDs as in the test plan; TC-21 and TC-22 test the window) with valid, invalid and
 boundary inputs. The actual output of each test is written to `output/test_results.csv`.
 
 ## 6. Folder structure
@@ -130,6 +151,7 @@ boundary inputs. The actual output of each test is written to `output/test_resul
 ```
 Project/
 ├── main.py              entry point: menu + command-line options
+├── gui.py               entry point: Tkinter window (same analyses, buttons and tabs)
 ├── config.json          file paths, valid ranges and analysis parameters
 ├── fetch_dataset.py     script used to download the dataset (run once, not needed again)
 ├── requirements.txt
@@ -162,7 +184,8 @@ Project/
 | `max_gap_to_fill_days` | 7 | longest gap filled by interpolation |
 | `valid_ranges` | see file | values outside these limits are treated as errors |
 
-These can also be changed while the program is running (menu option 12).
+These can also be changed while the program is running (menu option 12, or the parameter
+boxes in the window).
 
 ## 8. Dataset
 

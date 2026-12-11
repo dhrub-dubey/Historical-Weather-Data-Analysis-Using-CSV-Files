@@ -1,7 +1,7 @@
 """
 test_cases.py
 Automated tests for the project. Every test method matches one row
-(TC-01 ... TC-20) of the Software Test Plan (Test_Plan.xlsx).
+(TC-01 ... TC-22) of the Software Test Plan (Test_Plan.xlsx).
 
 Run from the project folder:
     python -m tests.test_cases
@@ -273,6 +273,54 @@ class TestPlan(unittest.TestCase):
         self.assertTrue(exist)
         self.assertEqual(code_city, 1)
         self.assertEqual(code_date, 1)
+
+    # ---------------- FR-17 : Tkinter window ----------------
+    def _gui(self):
+        import tkinter as tk
+        import gui
+        root = tk.Tk()
+        root.withdraw()                      # no window needed for the test
+        self.addCleanup(root.destroy)
+        w = gui.WeatherApp(root)
+        errors = []
+        w.show_error = errors.append         # collect messages instead of pop-ups
+        return w, errors
+
+    def test_tc21_gui_analyses(self):
+        w, errors = self._gui()
+        w.city_var.set("Mumbai")
+        w.start_var.set("2019-01-01")
+        w.end_var.set("2023-12-31")
+        w.column_var.set("precipitation")
+        ok_stats = w.run_action(*w.actions[1])
+        text = w.text.get("1.0", "end")
+        ok_trend = w.run_action(*w.actions[4])
+        chart = w.chart_var.get()
+        record("TC-21", f"cities in list = {', '.join(w.city_box['values'])} | statistics ok={ok_stats}, "
+                        f"results start with '{text.splitlines()[0]}' | trend ok={ok_trend}, "
+                        f"chart shown = {chart} | errors = {len(errors)}")
+        self.assertTrue(ok_stats and ok_trend)
+        self.assertIn("Statistics of precipitation for Mumbai", text)
+        self.assertEqual(chart, "Mumbai_yearly_trend.png")
+        self.assertEqual(errors, [])
+
+    def test_tc22_gui_invalid_inputs(self):
+        w, errors = self._gui()
+        w.start_var.set("2021-02-29")                        # not a real date
+        a = w.run_action(*w.actions[1])
+        w.start_var.set("2024-01-01")
+        w.end_var.set("2023-01-01")                          # start after end
+        b = w.run_action(*w.actions[1])
+        w.end_var.set("2024-12-31")
+        w.param_vars["moving_average_window"].set("0")       # below the allowed range
+        c = w.run_action(*w.actions[3])
+        w.param_vars["moving_average_window"].set("30")
+        w.file_var.set("data/no_such_file.csv")
+        d = w.load()
+        record("TC-22", f"returned {a}, {b}, {c}, {d} | " + " ; ".join(errors))
+        self.assertEqual([a, b, c, d], [False] * 4)
+        self.assertEqual(len(errors), 4)
+        self.assertEqual(w.cfg["moving_average_window"], 30)  # bad value was not stored
 
 
 def save_results(result):
